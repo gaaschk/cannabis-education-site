@@ -45,7 +45,8 @@ after(async () => {
   ws?.close();
   server?.close();
   if (chrome) { const gone = new Promise((r) => chrome.once('exit', r)); chrome.kill(); await gone; }
-  if (profile) rmSync(profile, { recursive: true, force: true, maxRetries: 5 });
+  // Chrome's child processes can still be writing here; a leftover temp dir must not fail the run.
+  try { if (profile) rmSync(profile, { recursive: true, force: true, maxRetries: 5 }); } catch {}
 });
 
 async function columns(width) {
