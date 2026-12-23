@@ -1,0 +1,9 @@
+Failure-mode analysis:
+
+1. **Malformed frontmatter** - If a markdown file lacks the --- delimiters or has invalid frontmatter, parseFrontmatter returns empty data, and validateFrontmatter throws an error causing the entire page build to fail. Example: A markdown file saved without the trailing --- block would crash the build. Remediation: The listEducationPages() function should catch validation errors per page and skip invalid pages rather than failing the whole operation, displaying a warning instead.
+
+2. **Empty result set** - When no education pages are published, index.astro displays an empty state message. This is handled correctly. However, if listEducationPages() encounters an error (e.g., directory unreadable), the error would propagate uncaught, potentially breaking the page build. Remediation: Add try/catch around the readdirSync and page processing, returning an empty array on failure.
+
+3. **Missing slug match** - Requesting /education/nonexistent correctly triggers a 404 page with disclaimer. However, if the slug contains path traversal characters (e.g., ../), the Astro param might be sanitized by the framework, or it could cause unexpected behavior. Remediation: Astro typically sanitizes params, but validate slug format before lookup if custom routing is implemented.
+
+4. **Concurrent builds** - Since markdown files are read at build time, concurrent builds modifying the same files could cause race conditions. The file system operations in education.ts use synchronous Node.js APIs, which are inherently sequential per process, so this is not a runtime concern but a build-time consideration.

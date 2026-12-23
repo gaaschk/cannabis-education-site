@@ -1,0 +1,241 @@
+---
+// Shared shell for the Cannabis Education site.
+// Owns <html>/<head>, skip link, <header> + primary nav, the disclaimer banner
+// (via <Disclaimer />), <main id="main"> slot and footer.
+// Pages pass ONLY { title }; pages must never render the nav or the banner themselves.
+import '../styles/tokens.css';
+import Disclaimer from '../components/Disclaimer.astro';
+
+interface Props {
+  title: string;
+}
+
+const { title } = Astro.props;
+
+const siteName = 'Cannabis Education';
+
+const navItems = [
+  { href: '/library', label: 'Library' },
+  { href: '/education', label: 'Education' },
+  { href: '/disclaimer', label: 'Disclaimer' },
+];
+
+// Active nav state from the current path; 404/unknown paths show nothing active.
+const pathname = Astro.url.pathname.replace(/\/+$/, '') || '/';
+const isActive = (href: string): boolean =>
+  href === '/' ? pathname === '/' : pathname === href || pathname.startsWith(`${href}/`);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Educational, non-promotional guide to cannabis strains, cannabinoids and harm reduction. Not medical advice."
+    />
+    <title>{title} | {siteName}</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="/" aria-current={isActive('/') ? 'page' : undefined}
+          >{siteName}</a
+        >
+        <nav aria-label="Primary">
+          <ul class="nav-list">
+            {
+              navItems.map((item) => (
+                <li>
+                  <a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>
+                    {item.label}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <Disclaimer />
+
+    <main id="main" tabindex="-1" class="main-content">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <p>
+          <a href="/disclaimer">Full disclaimer</a> — an educational, non-promotional resource. Not medical advice.
+        </p>
+        <p class="footer-copy">&copy; 2026 {siteName}</p>
+      </div>
+    </footer>
+
+    <style>
+      html {
+        -webkit-text-size-adjust: 100%;
+      }
+
+      body {
+        margin: 0;
+        background: var(--color-page);
+        color: var(--color-ink);
+        font-family: var(--font-sans);
+        font-size: var(--text-base);
+        line-height: var(--line-relaxed);
+      }
+
+      a {
+        color: var(--color-accent-ink);
+        text-decoration-thickness: 1px;
+        text-underline-offset: 2px;
+      }
+
+      .skip-link {
+        position: absolute;
+        top: var(--space-2);
+        left: -9999px;
+        z-index: 100;
+        padding: var(--space-3) var(--space-4);
+        border-radius: var(--radius-sm);
+        background: var(--color-ink);
+        color: var(--color-on-accent);
+        font-weight: 700;
+        text-decoration: none;
+      }
+
+      .skip-link:focus-visible {
+        left: var(--space-4);
+        color: var(--color-on-accent);
+        outline: var(--focus-ring);
+        outline-offset: var(--focus-ring-offset);
+      }
+
+      .site-header {
+        background: var(--color-surface);
+        border-bottom: 1px solid var(--color-border);
+      }
+
+      .header-inner {
+        max-width: var(--measure);
+        margin: 0 auto;
+        min-height: var(--header-height);
+        padding: var(--space-3) var(--space-4);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--space-3) var(--space-4);
+        flex-wrap: wrap;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        min-height: var(--target-min);
+        font-size: var(--text-lg);
+        font-weight: 700;
+        letter-spacing: var(--tracking-wide);
+        color: var(--color-accent-ink);
+        text-decoration: none;
+      }
+
+      .brand:hover {
+        text-decoration: underline;
+        text-underline-offset: 4px;
+      }
+
+      .brand[aria-current='page'] {
+        box-shadow: inset 0 -3px 0 var(--color-accent);
+      }
+
+      .nav-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-1);
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+
+      .nav-list a {
+        display: inline-flex;
+        align-items: center;
+        min-height: var(--target-min);
+        padding: var(--space-2) var(--space-3);
+        border-radius: var(--radius-sm);
+        color: var(--color-ink-soft);
+        font-size: var(--text-sm);
+        font-weight: 600;
+        text-decoration: none;
+      }
+
+      .nav-list a:hover {
+        background: var(--color-accent-soft);
+        color: var(--color-accent-ink);
+      }
+
+      .nav-list a[aria-current='page'] {
+        background: var(--color-accent-soft);
+        color: var(--color-accent-ink);
+        font-weight: 700;
+        box-shadow: inset 0 -3px 0 var(--color-accent);
+      }
+
+      .brand:focus-visible,
+      .nav-list a:focus-visible,
+      .site-footer a:focus-visible {
+        outline: var(--focus-ring);
+        outline-offset: var(--focus-ring-offset);
+        border-radius: var(--radius-sm);
+      }
+
+      main#main {
+        max-width: var(--measure);
+        margin: 0 auto;
+        padding: var(--space-8) var(--space-4) var(--space-16);
+        min-height: 40vh;
+      }
+
+      main#main:focus {
+        outline: none;
+      }
+
+      .site-footer {
+        background: var(--color-surface-sunken);
+        border-top: 1px solid var(--color-border);
+      }
+
+      .footer-inner {
+        max-width: var(--measure);
+        margin: 0 auto;
+        padding: var(--space-6) var(--space-4);
+        display: grid;
+        gap: var(--space-2);
+        color: var(--color-muted);
+        font-size: var(--text-sm);
+      }
+
+      .footer-inner p {
+        margin: 0;
+      }
+
+      .footer-copy {
+        font-size: var(--text-xs);
+      }
+
+      @media (max-width: 40rem) {
+        .header-inner {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: var(--space-2);
+          min-height: 0;
+        }
+      }
+    </style>
+  </body>
+</html>

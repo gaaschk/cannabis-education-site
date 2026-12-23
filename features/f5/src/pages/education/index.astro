@@ -1,0 +1,137 @@
+---
+// GET /education — list of education categories.
+// Reads validated, order-sorted pages via listEducationPages() and renders
+// one link card per page (title, section, order). Renders EducationDisclaimer
+// and benefits from the layout's skip link. No filtering or search on this
+// page by design (out of scope).
+import { listEducationPages } from '../../lib/education';
+import EducationLayout from '../../components/education/EducationLayout.astro';
+import EducationDisclaimer from '../../components/education/EducationDisclaimer.astro';
+
+const pages = listEducationPages();
+---
+
+<EducationLayout title="Education — Cannabis guide" slug="education">
+  <EducationDisclaimer slot="disclaimer" />
+  <div slot="content">
+    <article class="education-index">
+      <h1>Education</h1>
+      <p class="lede">
+        Plain-language guides to cannabis basics, terpenes, misconceptions, and
+        legality and harm reduction. Everything on this site is educational —
+        it is not medical, legal, or financial advice.
+      </p>
+
+      {pages.length === 0 ? (
+        <p class="empty-state" role="status">
+          No education pages have been published yet. Check back soon.
+        </p>
+      ) : (
+        <ol class="page-list" aria-label="Education categories">
+          {pages.map((page) => (
+            <li class="page-card">
+              <a class="page-link" href={`/education/${page.slug}`}>
+                <span class="page-order" aria-hidden="true">
+                  {page.order}
+                </span>
+                <span class="page-body">
+                  <span class="page-title">{page.title}</span>
+                  <span class="page-section">{page.section}</span>
+                </span>
+              </a>
+            </li>
+          ))}
+        </ol>
+      )}
+    </article>
+  </div>
+</EducationLayout>
+
+<style>
+  .education-index h1 {
+    font-size: 1.75rem;
+    line-height: 1.2;
+    margin: 0 0 0.5rem;
+    color: #111827;
+  }
+
+  .lede {
+    margin: 0 0 1.5rem;
+    max-width: 36rem;
+    color: #334155;
+    font-size: 1rem;
+  }
+
+  .page-list {
+    list-style: none;
+    margin: 1rem 0 0;
+    padding: 0;
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .page-link {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.9rem 1rem;
+    background: #ffffff;
+    border: 1px solid #d8d4c8;
+    border-radius: 0.625rem;
+    text-decoration: none;
+    color: inherit;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .page-link:hover {
+    border-color: #0f766e;
+  }
+
+  .page-link:focus-visible {
+    outline: 3px solid #f59e0b;
+    outline-offset: 2px;
+    border-color: #0f766e;
+  }
+
+  .page-order {
+    flex: 0 0 auto;
+    min-width: 2.25rem;
+    height: 2.25rem;
+    display: grid;
+    place-items: center;
+    border-radius: 9999px;
+    background: #0f766e;
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 0.875rem;
+  }
+
+  .page-body {
+    display: block;
+    min-width: 0;
+  }
+
+  .page-title {
+    display: block;
+    font-size: 1.0625rem;
+    font-weight: 700;
+    color: #111827;
+    line-height: 1.3;
+  }
+
+  .page-section {
+    display: block;
+    font-size: 0.8125rem;
+    color: #475569;
+    letter-spacing: 0.02em;
+  }
+
+  .empty-state {
+    margin: 1.25rem 0 0;
+    padding: 1rem 1.25rem;
+    background: #ffffff;
+    border: 1px dashed #b8b3a6;
+    border-radius: 0.625rem;
+    color: #334155;
+  }
+</style>

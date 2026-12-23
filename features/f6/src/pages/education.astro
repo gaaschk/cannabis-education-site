@@ -1,0 +1,41 @@
+---
+// Education index route (/education). Shell chrome only: passes { title } to BaseLayout
+// and renders a placeholder body. No nav or disclaimer of its own — the layout owns both.
+// Education content bodies are owned by the education feature.
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title='Education'>
+  <section class='education'>
+    <h1>Education</h1>
+    <p>
+      Educational basics on cannabis: what strains and cultivars are, how
+      cannabinoids and terpenes are described, common misconceptions, and age,
+      legality and harm-reduction notes.
+    </p>
+    <p class='education-note'>
+      The topic sections are being assembled; placeholder text is shown here.
+      All content on this site is educational, not medical advice — see the
+      <a href='/disclaimer'>disclaimer</a>.
+    </p>
+  </section>
+</BaseLayout>
+
+<style>
+  .education h1 {
+    font-size: var(--text-2xl);
+    line-height: var(--line-tight);
+    margin: 0 0 var(--space-4);
+  }
+
+  .education p {
+    max-width: 38rem;
+    margin: 0 0 var(--space-4);
+    color: var(--color-ink-soft);
+  }
+
+  .education-note {
+    font-size: var(--text-sm);
+    color: var(--color-muted);
+  }
+</style>

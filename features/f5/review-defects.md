@@ -1,0 +1,9 @@
+Defects found in the education section implementation:
+
+1. **Heading level limitation** (education.ts): The renderMarkdownBody function only handles h2 (##) and h3 (###) headings via the regex /^(#{2,3})\s+(.*)$/. Markdown content with # (atx heading) or other heading levels won't be properly rendered, causing those sections to be treated as body text. Consequence: Education pages with # headings or deeper nesting lose structural semantics. Fix: Extend the regex to handle 1-6 # characters.
+
+2. **Missing markdown element support** (education.ts): The parser only handles headings, blockquotes, and unordered lists. Tables, horizontal rules, ordered lists, and code blocks are not supported. Content using these constructs will either break layout or be silently omitted. Consequence: Authors cannot use common markdown features; content may render incorrectly. Fix: Add handlers for ordered lists, tables, and horizontal rules with graceful degradation.
+
+3. **Crypto UUID stability** (NeedsSource.astro): The noteId uses crypto.randomUUID() which generates a new UUID on each render. While this doesn't affect functionality, it could cause issues with ID consistency if the component re-renders or if server-side rendering produces different IDs. Consequence: Unlikely to cause user-visible issues, but inconsistent DOM IDs could affect external referencing. Fix: Use a deterministic ID based on the text content or component key.
+
+4. **Disclaimer text coupling** (EducationDisclaimer.astro): The disclaimer text is hardcoded in the component. Any change requires a code deploy. While acceptable for canonical text, this makes A/B testing or localization difficult without build changes. Consequence: Minor operational friction; not a user-facing defect. Fix: Consider pulling disclaimer text from a config or metadata source if future needs arise.

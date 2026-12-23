@@ -1,0 +1,362 @@
+[
+  {
+    "name": "Northern Lights",
+    "slug": "northern-lights",
+    "type": "indica",
+    "thc_range": null,
+    "cbd_range": null,
+    "summary": "Classic strain widely discussed in strain guides; reported as a heavy, settle-down feel with a strong body effect. Subjective reports, not measurements; phenotypes vary by harvest and phenotype.",
+    "source": "[NEEDS SOURCE]"
+  },
+  {
+    "name": "Granddaddy Purple",
+    "slug": "granddaddy-purple",
+    "type": "indica",
+    "thc_range": null,
+    "cbd_range": null,
+    "summary": "Strain widely discussed in strain guides; reported as a heavy, settle-down feel with a strong body effect. Subjective reports, not measurements; phenotypes vary by harvest and phenotype.",
+    "source": "[NEEDS SOURCE]"
+  },
+  {
+    "name": "Bubba Kush",
+    "slug": "bubba-kush",
+    "type": "indica",
+    "thc_range": null,
+    "cbd_range": null,
+    "summary": "Strain widely discussed in strain guides; reported as a heavy, settle-down feel with a strong body effect. Subjective reports, not measurements; phenotypes vary by harvest and phenotype.",
+    "source": "[NEEDS SOURCE]"
+  },
+  {
+    "name": "Afghan Kush",
+    "slug": "afghan-kush",
+    "type": "indica",
+    "thc_range": null,
+    "cbd_range": null,
+    "summary": "Strain widely discussed in strain guides; reported as a heavy, settle-down feel with a strong body effect. Subjective reports, not measurements; phenotypes vary by harvest and phenotype.",
+    "source": "[NEEDS SOURCE]"
+  },
+  {
+    "name": "Purple Kush",
+    "slug": "purple-kush",
+    "type": "indica",
+    "thc_range": null,
+    "cbd_range": null,
+    "summary": "Strain widely discussed in strain guides; reported as a heavy, settle-down feel with a strong body effect. Subjective reports, not measurements; phenotypes vary by harvest and phenotype.",
+    "source": "[NEEDS SOURCE]"
+  },
+  {
+    "name": "Hindu Kush",
+    "slug": "hindu-kush",
+    "type": "indica",
+    "thc_range": null,
+    "cbd_range": null,
+    "summary": "Strain widely discussed in strain guides; reported as a heavy, settle-down feel with a strong body effect. Subjective reports, not measurements; phenotypes vary by harvest and phenotype.",
+    "source": "[NEEDS SOURCE]"
+  },
+  {
+    "name": "Blueberry",
+    "slug": "blueberry",
+    "type": "indica",
+    "thc_range": null,
+    "cbd_range": null,
+    "summary": "Strain widely discussed in strain guides; reported as a heavy, settle-down feel with a strong body effect. Subjective reports, not measurements; phenotypes vary by harvest and phenotype.",
+    "source": "[NEEDS SOURCE]"
+  },
+  {
+    "name": "ACDC",
+    "slug": "acdc",
+    "type": "indica",
+    "thc_range": null,
+    "cbd_range": null,
+    "summary": "Strain widely discussed in strain guides; reported as a heavy, settle-down feel with a strong body effect. Subjective reports, not measurements; phenotypes vary by harvest and phenotype.",
+    "source": "[NEEDS SOURCE]"
+  },
+  {
+    "name": "Purple Urkle",
+    "slug": "purple-urkle",
+    "type": "indica",
+    "thc_range": null,
+    "cbd_range": null,
+    "summary": "Strain widely discussed in strain guides; reported as a heavy, settle-down feel with a strong body effect. Subjective reports, not measurements; phenotypes vary by harvest and phenotype.",
+    "source": "[NEEDS SOURCE]"
+  },
+  {
+    "name": "Sour Diesel",
+    "slug": "sour-diesel",
+    "type": "sativa",
+    "thc_range": null,
+    "cbd_range": null,
+    "summary": "Strain widely discussed in strain guides as an uplifting, mentally energetic style. Subjective reports, not measurements; phenotypes vary by harvest and phenotype.",
+    "source": "[NEEDS SOURCE]"
+  },
+  {
+    "name": "Jack Herer",
+    "slug": "jack-herer",
+    "type": "sativa",
+    "thc_range": null,
+    "cbd_range": null,
+    "summary": "Strain widely discussed in strain guides as an uplifting, mentally energetic style. Subjective reports, not measurements; phenotypes vary by harvest and phenotype.",
+    "source": "[NEEDS SOURCE]"
+  },
+  {
+    "name": "Durban Poison",
+    "slug": "durban-poison",
+    "type": "sativa",
+    "thc_range": null,
+    "cbd_range": null,
+    "summary": "Strain widely discussed in strain guides as an uplifting, mentally energetic style. Subjective reports, not measurements; phenotypes vary by harvest and phenotype.",
+    "source": "[NEEDS SOURCE]"
+  },
+  {
+    "name": "Amnesia Haze",
+    "slug": "amnesia-haze",
+    "type": "sativa",
+    "thc_range": null,
+    "cbd_range": null,
+    "summary": "Strain widely discussed in strain guides as an uplifting, mentally energetic style. Subjective reports, not measurements; phenotypes vary by harvest and phenotype.",
+    "source": "[NEEDS SOURCE]"
+  },
+  {
+    "name": "Super Lemon Haze",
+    "slug": "super-lemon-haze",
+    "type": "sativa",
+    "thc_range": null,
+    "cbd_range": null,
+    "summary": "Strain widely discussed in strain guides as an uplifting, mentally energetic style. Subjective reports, not measurements; phenotypes vary by harvest and phenotype.",
+    "source": "[NEEDS SOURCE]"
+  },
+  {
+    "name": "Pineapple Express",
+    "slug": "pineapple-express",
+    "type": "sativa",
+    "thc_range": null,
+    "cbd_range": null,
+    "summary": "Strain widely discussed in strain guides as an uplifting, mentally energetic style. Subjective reports, not measurements; phenotypes vary by harvest and phenotype.",
+    "source": "[NEEDS SOURCE]"
+  },
+  {
+    "name": "Kush Mints",
+    "slug": "kush-mints",
+    "type": "hybrid",
+    "thc_range": null,
+    "cbd_range": null,
+    "summary": "Strain widely discussed in strain guides as a balanced mix of uplift and calm. Subjective reports, not measurements; phenotypes vary by harvest and phenotype.",
+    "source": "[NEEDS SOURCE]"
+  },
+  {
+    "name": "Blue Dream",
+    "slug": "blue-dream",
+    "type": "hybrid",
+    "thc_range": null,
+    "cbd_range": null,
+    "summary": "Strain widely discussed in strain guides as a balanced mix of uplift and calm. Subjective reports, not measurements; phenotypes vary by harvest and phenotype.",
+    "source": "[NEEDS SOURCE]"
+  },
+  {
+    "name": "OG Kush",
+    "slug": "og-kush",
+    "type": "hybrid",
+    "thc_range": null,
+    "cbd_range": null,
+    "summary": "Strain widely discussed in strain guides as a balanced mix of uplift and calm. Subjective reports, not measurements; phenotypes vary by harvest and phenotype.",
+    "source": "[NEEDS SOURCE]"
+  },
+  {
+    "name": "White Widow",
+    "slug": "white-widow",
+    "type": "hybrid",
+    "thc_range": null,
+    "cbd_range": null,
+    "summary": "Strain widely discussed in strain guides as a balanced mix of uplift and calm. Subjective reports, not measurements; phenotypes vary by harvest and phenotype.",
+    "source": "[NEEDS SOURCE]"
+  },
+  {
+    "name": "Girl Scout Cookies",
+    "slug": "girl-scout-cookies",
+    "type": "hybrid",
+    "thc_range": null,
+    "cbd_range": null,
+    "summary": "Strain widely discussed in strain guides as a balanced mix of uplift and calm. Subjective reports, not measurements; phenotypes vary by harvest and phenotype.",
+    "source": "[NEEDS SOURCE]"
+  },
+  {
+    "name": "Wedding Cake",
+    "slug": "wedding-cake",
+    "type": "hybrid",
+    "thc_range": null,
+    "cbd_range": null,
+    "summary": "Strain widely discussed in strain guides as a balanced mix of uplift and calm. Subjective reports, not measurements; phenotypes vary by harvest and phenotype.",
+    "source": "[NEEDS SOURCE]"
+  },
+  {
+    "name": "Ice Cream Cake",
+    "slug": "ice-cream-cake",
+    "type": "hybrid",
+    "thc_range": null,
+    "cbd_range": null,
+    "summary": "Strain widely discussed in strain guides as a balanced mix of uplift and calm. Subjective reports, not measurements; phenotypes vary by harvest and phenotype.",
+    "source": "[NEEDS SOURCE]"
+  },
+  {
+    "name": "Gelato",
+    "slug": "gelato",
+    "type": "hybrid",
+    "thc_range": null,
+    "cbd_range": null,
+    "summary": "Strain widely discussed in strain guides as a balanced mix of uplift and calm. Subjective reports, not measurements; phenotypes vary by harvest and phenotype.",
+    "source": "[NEEDS SOURCE]"
+  },
+  {
+    "name": "Grape Ape",
+    "slug": "grape-ape",
+    "type": "hybrid",
+    "thc_range": null,
+    "cbd_range": null,
+    "summary": "Strain widely discussed in strain guides as a balanced mix of uplift and calm. Subjective reports, not measurements; phenotypes vary by harvest and phenotype.",
+    "source": "[NEEDS SOURCE]"
+  },
+  {
+    "name": "Gorilla Glue #4",
+    "slug": "gorilla-glue-4",
+    "type": "hybrid",
+    "thc_range": null,
+    "cbd_range": null,
+    "summary": "Strain widely discussed in strain guides as a balanced mix of uplift and calm. Subjective reports, not measurements; phenotypes vary by harvest and phenotype.",
+    "source": "[NEEDS SOURCE]"
+  },
+  {
+    "name": "Chemdawg",
+    "slug": "chemdawg",
+    "type": "hybrid",
+    "thc_range": null,
+    "cbd_range": null,
+    "summary": "Strain widely discussed in strain guides as a balanced mix of uplift and calm. Subjective reports, not measurements; phenotypes vary by harvest and phenotype.",
+    "source": "[NEEDS SOURCE]"
+  },
+  {
+    "name": "Pink Panties",
+    "slug": "pink-panties",
+    "type": "hybrid",
+    "thc_range": null,
+    "cbd_range": null,
+    "summary": "Strain widely discussed in strain guides as a balanced mix of uplift and calm. Subjective reports, not measurements; phenotypes vary by harvest and phenotype.",
+    "source": "[NEEDS SOURCE]"
+  },
+  {
+    "name": "Sweet Tooth",
+    "slug": "sweet-tooth",
+    "type": "hybrid",
+    "thc_range": null,
+    "cbd_range": null,
+    "summary": "Strain widely discussed in strain guides as a balanced mix of uplift and calm. Subjective reports, not measurements; phenotypes vary by harvest and phenotype.",
+    "source": "[NEEDS SOURCE]"
+  },
+  {
+    "name": "Lemon Cherry Gelato",
+    "slug": "lemon-cherry-gelato",
+    "type": "hybrid",
+    "thc_range": null,
+    "cbd_range": null,
+    "summary": "Strain widely discussed in strain guides as a balanced mix of uplift and calm. Subjective reports, not measurements; phenotypes vary by harvest and phenotype.",
+    "source": "[NEEDS SOURCE]"
+  },
+  {
+    "name": "Sunset Sherbet",
+    "slug": "sunset-sherbet",
+    "type": "hybrid",
+    "thc_range": null,
+    "cbd_range": null,
+    "summary": "Strain widely discussed in strain guides as a balanced mix of uplift and calm. Subjective reports, not measurements; phenotypes vary by harvest and phenotype.",
+    "source": "[NEEDS SOURCE]"
+  },
+  {
+    "name": "Alien Cookies",
+    "slug": "alien-cookies",
+    "type": "hybrid",
+    "thc_range": null,
+    "cbd_range": null,
+    "summary": "Strain widely discussed in strain guides as a balanced mix of uplift and calm. Subjective reports, not measurements; phenotypes vary by harvest and phenotype.",
+    "source": "[NEEDS SOURCE]"
+  },
+  {
+    "name": "Zkittlez",
+    "slug": "zkittlez",
+    "type": "hybrid",
+    "thc_range": null,
+    "cbd_range": null,
+    "summary": "Strain widely discussed in strain guides as a balanced mix of uplift and calm. Subjective reports, not measurements; phenotypes vary by harvest and phenotype.",
+    "source": "[NEEDS SOURCE]"
+  },
+  {
+    "name": "Cherry Pie",
+    "slug": "cherry-pie",
+    "type": "hybrid",
+    "thc_range": null,
+    "cbd_range": null,
+    "summary": "Strain widely discussed in strain guides as a balanced mix of uplift and calm. Subjective reports, not measurements; phenotypes vary by harvest and phenotype.",
+    "source": "[NEEDS SOURCE]"
+  },
+  {
+    "name": "Runtz",
+    "slug": "runtz",
+    "type": "hybrid",
+    "thc_range": null,
+    "cbd_range": null,
+    "summary": "Strain widely discussed in strain guides as a balanced mix of uplift and calm. Subjective reports, not measurements; phenotypes vary by harvest and phenotype.",
+    "source": "[NEEDS SOURCE]"
+  },
+  {
+    "name": "Strawberry Cough",
+    "slug": "strawberry-cough",
+    "type": "hybrid",
+    "thc_range": null,
+    "cbd_range": null,
+    "summary": "Strain widely discussed in strain guides as a balanced mix of uplift and calm. Subjective reports, not measurements; phenotypes vary by harvest and phenotype.",
+    "source": "[NEEDS SOURCE]"
+  },
+  {
+    "name": "Waffle House",
+    "slug": "waffle-house",
+    "type": "hybrid",
+    "thc_range": null,
+    "cbd_range": null,
+    "summary": "Strain widely discussed in strain guides as a balanced mix of uplift and calm. Subjective reports, not measurements; phenotypes vary by harvest and phenotype.",
+    "source": "[NEEDS SOURCE]"
+  },
+  {
+    "name": "Fire OG",
+    "slug": "fire-og",
+    "type": "hybrid",
+    "thc_range": null,
+    "cbd_range": null,
+    "summary": "Strain widely discussed in strain guides as a balanced mix of uplift and calm. Subjective reports, not measurements; phenotypes vary by harvest and phenotype.",
+    "source": "[NEEDS SOURCE]"
+  },
+  {
+    "name": "Cereal Milk",
+    "slug": "cereal-milk",
+    "type": "hybrid",
+    "thc_range": null,
+    "cbd_range": null,
+    "summary": "Strain widely discussed in strain guides as a balanced mix of uplift and calm. Subjective reports, not measurements; phenotypes vary by harvest and phenotype.",
+    "source": "[NEEDS SOURCE]"
+  },
+  {
+    "name": "Candybar",
+    "slug": "candybar",
+    "type": "hybrid",
+    "thc_range": null,
+    "cbd_range": null,
+    "summary": "Strain widely discussed in strain guides as a balanced mix of uplift and calm. Subjective reports, not measurements; phenotypes vary by harvest and phenotype.",
+    "source": "[NEEDS SOURCE]"
+  },
+  {
+    "name": "Blackberry Kush",
+    "slug": "blackberry-kush",
+    "type": "hybrid",
+    "thc_range": null,
+    "cbd_range": null,
+    "summary": "Strain widely discussed in strain guides as a balanced mix of uplift and calm. Subjective reports, not measurements; phenotypes vary by harvest and phenotype.",
+    "source": "[NEEDS SOURCE]"
+  }
+]

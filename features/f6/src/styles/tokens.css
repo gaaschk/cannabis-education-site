@@ -1,0 +1,86 @@
+/*
+  Shared design-system tokens for the cannabis-education site shell.
+  Plain CSS custom properties only; no JavaScript, no exports.
+  Colors are chosen for >= 4.5:1 contrast (WCAG 2.1 AA) against the
+  surfaces they sit on, including the disclaimer banner.
+*/
+
+:root {
+  /* --- Color: page and surfaces --- */
+  --color-page: #F7F6F2;
+  --color-surface: #FFFFFF;
+  --color-surface-sunken: #EFEDE7;
+  --color-ink: #1C2430;
+  --color-ink-soft: #3D4756;
+  --color-muted: #46536B;
+  --color-border: #DEDCD3;
+  --color-border-strong: #BDBAAF;
+
+  /* --- Color: accent (calm teal, not stoner-green) --- */
+  --color-accent: #14655A;
+  --color-accent-ink: #0E4B43;
+  --color-accent-soft: #E3EFEC;
+  --color-on-accent: #FFFFFF;
+
+  /* --- Color: educational disclaimer banner (contrast-safe) --- */
+  --color-banner-bg: #FCF0D3;
+  --color-banner-ink: #3A2B10;
+  --color-banner-link: #173E7E;
+  --color-banner-border: #D9B96A;
+
+  /* --- Color: focus / semantic --- */
+  --color-focus: #0A4DA6;
+  --color-focus-ring: #0A4DA6;
+  --color-danger: #8A2A1E;
+  --color-danger-soft: #F7E4E0;
+  --color-success: #1E6B3C;
+  --color-success-soft: #E2F1E7;
+
+  /* --- Color scheme --- */
+  color-scheme: light;
+
+  /* --- Typography --- */
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-serif: Georgia, "Iowan Old Style", "Palatino Linotype", "Times New Roman", serif;
+  --text-xs: 0.8125rem;
+  --text-sm: 0.9375rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
+  --text-2xl: 1.75rem;
+  --text-3xl: 2.25rem;
+  --line-tight: 1.25;
+  --line-normal: 1.6;
+  --line-relaxed: 1.75;
+  --tracking-wide: 0.04em;
+
+  /* --- Spacing (4px base) --- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+
+  /* --- Layout --- */
+  --measure: 68rem;
+  --measure-narrow: 48rem;
+  --header-height: 4rem;
+  --banner-min-height: 3rem;
+  --target-min: 44px;
+
+  /* --- Radius / shadow --- */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --shadow-sm: 0 1px 2px rgba(28, 36, 48, 0.08);
+  --shadow-md: 0 4px 12px rgba(28, 36, 48, 0.12);
+
+  /* --- Focus ring --- */
+  --focus-ring-width: 3px;
+  --focus-ring-offset: 2px;
+  --focus-ring-color: var(--color-focus);
+  --focus-ring: var(--focus-ring-width) solid var(--focus-ring-color);
+}

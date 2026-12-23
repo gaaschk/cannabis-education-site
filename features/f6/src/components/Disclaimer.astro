@@ -1,0 +1,32 @@
+import { getCollection } from 'astro:content';
+const disclaimerEntry = await getCollection('education').findOne(({ slug }) => slug === 'disclaimer');
+
+<aside
+  role='note'
+  aria-label='Educational disclaimer'
+  class='disclaimer-banner'
+>
+  <p>{disclaimerEntry ? disclaimerEntry.body : 'This website provides educational information about cannabis. It is not medical advice.'}</p>
+  <a href='/disclaimer'>Read full disclaimer</a>
+</aside>
+<style>
+  .disclaimer-banner {
+    background: var(--color-banner-bg);
+    color: var(--color-banner-ink);
+    border: 1px solid var(--color-banner-border);
+    padding: var(--space-3) var(--space-4);
+    margin: 0 calc(-1 * var(--space-4));
+    min-height: var(--banner-min-height);
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    flex-wrap: wrap;
+    font-size: var(--text-sm);
+    line-height: var(--line-normal);
+  }
+  .disclaimer-banner a {
+    color: var(--color-banner-link);
+    text-decoration: none;
+    font-weight: 600;
+  }
+</style>

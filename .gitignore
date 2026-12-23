@@ -1,0 +1,11 @@
+.agentic-qe/
+.claude-flow/
+.swarm/
+.remember/
+.idea/
+node_modules/
+dist/
+.astro/
+*.pem
+.env*
+.DS_Store

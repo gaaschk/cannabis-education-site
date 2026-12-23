@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Strain Comparison — Cannabis Education</title>
+  <link rel="stylesheet" href="/styles/compare.css">
+</head>
+<body>
+  <!-- Disclaimer Banner: injected by build or server-side -->
+  <div id="disclaimer-banner" class="disclaimer" role="note" aria-label="Educational disclaimer"></div>
+
+  <main class="compare-wrapper">
+    <div class="compare-header">
+      <h1>Strain Comparison</h1>
+      <p>Compare up to three cannabis cultivars side by side.</p>
+    </div>
+
+    <div id="comparison-results" class="compare-results"></div>
+
+    <section class="educational-section">
+      <h2>About This Guide</h2>
+      <p>This content is educational and is not medical advice. Cannabis affects everyone differently. Laws vary by jurisdiction. Consult a qualified professional before making decisions based on this information.</p>
+    </section>
+  </main>
+
+  <!-- Build-time data injection: strains array and comparison results -->
+  <script>
+    // Strain data array (injected at build time from strains.json)
+    const STRAINS = %STRAINS_DATA%;
+
+    // Comparison results object (injected at build time)
+    const COMPARE_RESULTS = %COMPARE_RESULTS%;
+
+    // If COMPARE_RESULTS is not pre-injected, parse from URL and data
+    if (Object.keys(COMPARE_RESULTS).length === 0) {
+      const urlIds = new URLSearchParams(window.location.search).get('ids');
+      const ids = urlIds ? urlIds.split(',').map(id => id.trim()).filter(id => id.length > 0) : [];
+
+      // Parse IDs: dedupe, keep first 3 in URL order
+      const seen = new Set();
+      const dedupedIds = [];
+      for (const id of ids) {
+        if (!seen.has(id)) {
+          seen.add(id);
+          dedupedIds.push(id);
+          if (dedupedIds.length === 3) break;
+        }
+      }
+
+      // Filter valid strains
+      const strainMap = {};
+      STRAINS.forEach(s => { strainMap[s.id] = s; });
+      const validStrains = [];
+      const needsSourceFlags = {};
+      const fieldChecks = ['thc_range', 'cbd_range', 'terpenes', 'flavours', 'effects', 'description'];
+      fieldChecks.forEach(field => { needsSourceFlags[field] = []; });
+
+      dedupedIds.forEach(id => {
+        const strain = strainMap[id];
+        if (strain) {
+          validStrains.push(strain);
+          fieldChecks.forEach(field => {
+            const value = strain[field];
+            const missing = value === undefined || value === null || value === '';
+            needsSourceFlags[field].push(missing);
+          });
+        }
+      });
+
+      COMPARE_RESULTS = {
+        ids: dedupedIds,
+        validStrains: validStrains,
+        needsSourceFlags: needsSourceFlags,
+        invalidIds: dedupedIds.filter(id => !strainMap[id])
+      };
+    }
+
+    // Render [NEEDS SOURCE] cell
+    function renderNeedsSource(showLive) {
+      const aria = showLive ? ' aria-live="polite"' : '';
+      return '<p' + aria + '>[NEEDS SOURCE]</p>';
+    }
+
+    // Render a CompareCard for mobile/tablet
+    function renderCompareCard(strain, showNeedsSource) {
+      const showLive = showNeedsSource !== false;
+      let card = '<div class="compare-card" role="region" aria-label="Comparison: ' + strain.name + '">';
+      card += '<h2>' + strain.name + '</h2>';
+      card += '<p><strong>Type:</strong> ' + (strain.type ? strain.type : renderNeedsSource(showLive)) + '</p>';
+      card += '<p><strong>THC Range:</strong> ' + (strain.thc_range ? strain.thc_range : renderNeedsSource(showLive)) + '</p>';
+      card += '<p><strong>CBD Range:</strong> ' + (strain.cbd_range ? strain.cbd_range : renderNeedsSource(showLive)) + '</p>';
+      card += strain.terpenes && strain.terpenes.length > 0 ?
+        '<p><strong>Terpenes:</strong> ' + strain.terpenes.join(', ') + '</p>' :
+        '<p><strong>Terpenes:</strong> ' + renderNeedsSource(showLive) + '</p>';
+      card += strain.flavours && strain.flavours.length > 0 ?
+        '<p><strong>Flavours:</strong> ' + strain.flavours.join(', ') + '</p>' :
+        '<p><strong>Flavours:</strong> ' + renderNeedsSource(showLive) + '</p>';
+      card += '<p><strong>Effects:</strong> ' + (strain.effects ? strain.effects : renderNeedsSource(showLive)) + '</p>';
+      card += '<p><strong>Description:</strong> ' + (strain.description ? strain.description : renderNeedsSource(showLive)) + '</p>';
+      card += '</div>';
+      return card;
+    }
+
+    // Render desktop comparison table
+    function renderComparisonTable(strains, needsSourceFlags) {
+      const headers = ['Reported type', 'THC range', 'CBD range', 'Terpenes', 'Flavours', 'Commonly reported effects'];
+      const fieldMap = {
+        'Reported type': 'type',
+        'THC range': 'thc_range',
+        'CBD range': 'cbd_range',
+        'Terpenes': 'terpenes',
+        'Flavours': 'flavours',
+        'Commonly reported effects': 'effects'
+      };
+
+      let thead = '<tr>';
+      headers.forEach(h => { thead += '<th>' + h + '</th>'; });
+      thead += '</tr>';
+
+      let tbody = '';
+      strains.forEach((strain, sIndex) => {
+        const ns = needsSourceFlags ? needsSourceFlags[sIndex] : [];
+        let tr = '';
+        headers.forEach((header, hIndex) => {
+          const field = fieldMap[header];
+          const value = strain[field];
+          const missing = value === undefined || value === null || value === '';
+          tr += '<td' + (missing ? ' aria-live="polite"' : '') + '>' + (missing ? '[NEEDS SOURCE]' : value) + '</td>';
+        });
+        tbody += '<tr>' + tr + '</tr>';
+      });
+
+      const table = '<table role="table" aria-label="Strain comparison" class="comparison-table"><thead>' + thead + '</thead><tbody>' + tbody + '</tbody></table>';
+      return '<div class="comparison-wrapper">' + table + '</div>';
+    }
+
+    // Render EmptyState
+    function renderEmptyState(message, linkText, linkHref) {
+      const button = '<a href="' + linkHref + '" class="browse-link" tabindex="0">' + linkText + '</a>';
+      const empty = '<div class="empty-state" role="region" aria-live="polite">' + message + ' ' + button + '</div>';
+      return empty;
+    }
+
+    // Main rendering logic
+    function render() {
+      const results = COMPARE_RESULTS;
+      const validStrains = results.validStrains || [];
+      const ids = results.ids || [];
+      const invalidIds = results.invalidIds || [];
+
+      const resultsDiv = document.getElementById('comparison-results');
+      resultsDiv.innerHTML = '';
+
+      // No valid strains → EmptyState
+      if (validStrains.length === 0) {
+        resultsDiv.innerHTML = renderEmptyState(
+          'Add strains to compare\n' + (invalidIds.length > 0 ? 'Some strain IDs were not found. ' : '') + 'Browse strains <a href="/" class="browse-link" tabindex="0">here</a>.,
+          'Browse Strains',
+          '/'
+        );
+        return;
+      }
+
+      // One valid strain → selection-style empty state (prompts to add more)
+      if (validStrains.length === 1) {
+        resultsDiv.innerHTML = renderEmptyState(
+          'Add up to two more strains to compare\nSelect additional strains from the library.,
+          'Add Strains',
+          '/?ids=' + ids[0]
+        );
+        return;
+      }
+
+      // Two or three valid strains → render comparison
+      const isDesktop = window.innerWidth >= 768;
+      const showNeedsSource = true;
+
+      const container = document.createElement('div');
+      container.className = 'compare-container';
+
+      if (isDesktop) {
+        // Desktop: comparison table
+        container.innerHTML = renderComparisonTable(validStrains, results.needsSourceFlags || {});
+      } else {
+        // Mobile/tablet: stacked cards
+        validStrains.forEach(strain => {
+          container.innerHTML += renderCompareCard(strain, showNeedsSource);
+        });
+      }
+
+      resultsDiv.appendChild(container);
+    }
+
+    // Initialize on load
+    window.addEventListener('load', render);
+    window.addEventListener('resize', render);
+  </script>
+
+  <!-- Disclaimer banner content: injected by build server -->
+  <script>
+    const disclaimerDiv = document.getElementById('disclaimer-banner');
+    disclaimerDiv.innerHTML = '<div class="disclaimer-inner" style="font-size:16px;line-height:1.5;background:#fff3cd;color:#1a1a1a;padding:0.75rem 1rem;border-radius:6px;border:1px solid #e0c46a;"><span class="disclaimer-icon" aria-hidden="true">⚠</span> <p class="disclaimer-text" style="display:inline;margin:0;"><strong>Educational content.</strong> This content is educational and is not medical advice. <a class="disclaimer-link" href="/policy" style="color:#1a1a1a;text-decoration:underline;">Read our educational policy</a></p></div>';
+  </script>
+</body>
+</html>

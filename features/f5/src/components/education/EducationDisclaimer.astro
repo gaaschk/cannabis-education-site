@@ -1,0 +1,33 @@
+---
+// Inline educational disclaimer, rendered on every education page (the
+// /education index and /education/[slug]) immediately adjacent to the primary
+// content. Props: none.
+//
+// Contract:
+// - Outputs <div role="note" aria-live="polite" class="disclaimer">
+// - Exact canonical text, never reformatted, stripped, or localized
+// - Never hidden: no display:none, visibility:hidden, or aria-hidden
+// - Font size >= 16px
+// - Text/background contrast >= 4.5:1 (WCAG AA)
+//
+// No strain data, router state, or markdown parsing lives here; the page
+// components own page layout and the markdown renderer owns [NEEDS SOURCE].
+---
+
+<div role="note" aria-live="polite" class="disclaimer">
+  Educational only, laws vary by jurisdiction. This is educational content, not medical advice.
+</div>
+
+<style>
+  .disclaimer {
+    margin: 0 0 1.25rem;
+    padding: 0.75rem 1rem;
+    border-left: 4px solid #0f766e;
+    border-radius: 0.375rem;
+    background: #f4f1e6;
+    color: #1f2937;
+    font-size: 16px;
+    line-height: 1.5;
+    min-height: 1.5rem;
+  }
+</style>

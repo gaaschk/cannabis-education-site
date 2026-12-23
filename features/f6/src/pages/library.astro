@@ -1,0 +1,35 @@
+---// Library route (/library). Shell chrome only: passes { title } to BaseLayout and\n// renders a placeholder body. No list/filter/search/compare — library feature owns that.import BaseLayout from '../layouts/BaseLayout.astro';
+
+---<
+BaseLayout title='Library'>
+  <section class='library'>
+    <h1>Strain library</h1>
+    <p>
+      Browse the strain library using the filters and search above. Select up to
+      three strains to compare.
+    </p>
+    <p class='library-note'>
+      The strain data is loaded from structured content files; adding new entries
+      does not require changing this layout.
+    </p>
+  </section>
+</BaseLayout>
+
+<style>
+  .library h1 {
+    font-size: var(--text-2xl);
+    line-height: var(--line-tight);
+    margin: 0 0 var(--space-4);
+  }
+
+  .library p {
+    max-width: 38rem;
+    margin: 0 0 var(--space-4);
+    color: var(--color-ink-soft);
+  }
+
+  .library-note {
+    font-size: var(--text-sm);
+    color: var(--color-muted);
+  }
+</style>

@@ -1,0 +1,43 @@
+---
+// Wrapper/marker for [NEEDS SOURCE] tokens.
+// Renders the literal marker text verbatim inside a span.source-marker (never
+// hidden), plus a visually hidden note div whose id is referenced by
+// aria-describedby, and an aria-live polite region announcing the marker.
+// Never strips, rewrites, or fades the literal [NEEDS SOURCE] string.
+interface Props {
+  text: string;
+  note?: string;
+}
+
+const DEFAULT_NOTE =
+  'This claim is awaiting a citation before publication and must not be treated as verified.';
+
+const { text, note } = Astro.props;
+const noteId = `needs-source-note-${crypto.randomUUID()}`;
+const noteText = note && note.trim() ? note.trim() : DEFAULT_NOTE;
+---
+
+<span class="source-marker" aria-describedby={noteId}>{text}</span>
+<div class="sr-only" id={noteId} aria-live="polite">Unsourced marker: {text}. {noteText}</div>
+
+<style>
+  .source-marker {
+    color: var(--color-muted, #475569);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+</style>

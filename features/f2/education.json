@@ -1,0 +1,25 @@
+{
+  "disclaimer": "This content is educational only and is not medical advice",
+  "topics": [
+    {
+      "title": "Cannabis basics",
+      "content": "Cannabis is a plant whose chemical compounds are often discussed by name. The two best-known are THC (tetrahydrocannabinol) and CBD (cannabidiol); most strain guides describe them as ranges rather than single numbers, because composition varies widely by strain, phenotype, growing conditions and harvest. THC and CBD are not well-established medical treatments, and nothing on this site is dosing or medical guidance. Individuals respond very differently, and reported effects are subjective reports, not measurements. Cannabis is legal or restricted in many places in different ways, so always check your local rules."
+    },
+    {
+      "title": "Terpenes: flavour and effect",
+      "content": "Terpenes are aromatic compounds found in cannabis and in many other plants. They are often described as the source of a strain's flavour notes and as contributing something beyond THC and CBD, but the link between a named terpene and a specific experience is a sensory-subjective report, not a measurement. Terpene profiles vary within a single strain across phenotypes and harvests. Treat terpene and flavour tags as everyday descriptors of smell and taste, not as evidence of any particular effect."
+    },
+    {
+      "title": "Common misconceptions",
+      "content": "Some beliefs are widespread but not reliable: strain names do not guarantee chemistry, THC percentages are not single universal figures, and effect tags are user reports, not test results. Indica/sativa labels are informal eras; modern strain guides treat most strains as hybrids or as unlabelled. Phenotypes of the same named cultivar can differ substantially from batch to batch. No claim on this site should be read as a clinical, dosing or treatment recommendation."
+    },
+    {
+      "title": "Age and legality",
+      "content": "Cannabis is subject to age restrictions and licensing rules in many places, and legal status differs widely across jurisdictions. This site does not give jurisdiction-specific legal advice. Who may use, buy, sell, grow or consume cannabis depends on where you live and on current local law; check the rules in your area before doing anything with it. Nothing here is legal, tax or medical advice, and nothing here should be taken as a promise that any strain is legal for you."
+    },
+    {
+      "title": "Harm reduction",
+      "content": "If people use cannabis, harm reduction means good awareness, not good rules: legal status varies and must be checked locally, do not drive or operate machinery while impaired, avoid combining with alcohol or other intoxicants, and be cautious with high-THC products and with unfamiliar phenotypes. Avoid assuming a strain's effects from its name; phenotypes vary and results are subjective. If you have a health concern, this is not the place to decide what to do — talk to a qualified health professional. None of this is medical advice."
+    }
+  ]
+}

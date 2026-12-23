@@ -1,0 +1,22 @@
+{
+  "sections": [
+    {
+      "title": "Cannabis basics",
+      "content": "Cannabis is a plant whose flowers and extracts contain cannabinoids, among them delta-9-THC (the primary psychoactive compound) and CBD (non-intoxicating). Botanical labels such as indica, sativa, and hybrid are common shorthand, not a regulated classification; these labels do not reliably predict a cultivar's chemistry or effects. THC and CBD content vary by cultivar, clone, chemotype, growing conditions, and lab testing method, so figures vary from batch to batch. In this site, the word strain is used informally for what is more precisely a cultivar. This page is educational and is not medical advice."
+    },
+    {
+      "title": "Terpenes, flavour, and effect",
+      "content": "Terpenes are aromatic compounds in cannabis and other plants that contribute scent and flavour. Flavour notes on this site are sensory descriptions, not proof of effect. The relationship between terpenes and effects is an active area of research; evidence for specific terpene-driven effects is preliminary, and claims should be treated as reported rather than settled. Flavour describes how the plant smells and tastes; it does not confirm what a cultivar will do to a person."
+    },
+    {
+      "title": "Common misconceptions",
+      "content": "Several common ideas do not hold up. Indica, sativa, and hybrid labels are not reliable predictors of effects. Effect tags shown on this site are user-reported reports, not measurements. Cannabinoid percentages in one lab result are not universal truth for a cultivar; two lab results for the same name can differ. A cultivar name does not guarantee a fixed chemistry — phenotypes vary. Third-party claims about cures, treatments, or medical benefits of specific cultivars are not supported here and are not medical advice."
+    },
+    {
+      "title": "Age, legality, and harm reduction",
+      "content": "Laws vary by jurisdiction. This page does not assert any rule as universal and does not recommend where or how to use cannabis. Age limits vary by jurisdiction; check local law before any use. Harm reduction, in general terms: use only where legal, at legal age, in safe settings, in measured amounts, with friends, and avoid driving or operating machinery while under the influence. THC intoxication can impair coordination and judgment. There is no safely sourced dose and no recommended amount on this site. For personal health questions, talk to a qualified professional; this is not medical advice."
+    }
+  ],
+  "topics": ["basics", "terpenes", "misconceptions", "legality", "harm-reduction"],
+  "disclaimer": "This site is for general education only. Nothing here is medical advice, a treatment recommendation, or a source of guidance for any personal health decision. Cultivares labels are shorthand, not a regulated classification. Content is hedged and sourced where possible; verify with qualified professionals and current law before acting."
+}

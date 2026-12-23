@@ -1,0 +1,41 @@
+---
+// Home route (/). Shell chrome only: passes { title } to BaseLayout and
+// renders a placeholder body. No nav or disclaimer of its own — the
+// layout owns both. Library/education feature content lives elsewhere.
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title='Home'>
+  <section class='home'>
+    <h1>Educational guide to cannabis</h1>
+    <p>
+      This site is an informational, non-promotional resource for curious adults
+      wanting to understand cannabis strains, cannabinoids, terpenes, and harm
+      reduction. It is not medical advice.
+    </p>
+    <p class='home-note'>
+      The strain library and education sections are being assembled; placeholder
+      bodies are shown here. See the
+      <a href='/library'>library</a> and <a href='/education'>education</a> pages.
+    </p>
+  </section>
+</BaseLayout>
+
+<style>
+  .home h1 {
+    font-size: var(--text-2xl);
+    line-height: var(--line-tight);
+    margin: 0 0 var(--space-4);
+  }
+
+  .home p {
+    max-width: 38rem;
+    margin: 0 0 var(--space-4);
+    color: var(--color-ink-soft);
+  }
+
+  .home-note {
+    font-size: var(--text-sm);
+    color: var(--color-muted);
+  }
+</style>
