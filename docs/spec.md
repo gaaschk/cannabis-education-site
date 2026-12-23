@@ -34,7 +34,7 @@
 | A3 | Targets and motion | Interactive targets are at least 44px; no animation under `prefers-reduced-motion` | E (targets), M (motion) | met at 375, 768 and 1440px |
 | R1 | Layout | At 375, 768 and 1440px there is no horizontal scroll | T | met in Chrome |
 | R2 | Columns | Library shows 1 column below 640px, 2 from 640 to 1023px, 3 from 1024px | E | met |
-| B1 | Reproducible build | From a clean checkout, `pnpm install --frozen-lockfile && pnpm run verify` exits 0 on Node 22.23.4 or later | CI | met: CI run 51458521900 |
+| B1 | Reproducible build | From a clean checkout, `pnpm install --frozen-lockfile && pnpm run verify` exits 0 on Node 22.23.4 or later | CI | met: CI run 51464310004 |
 
 ## Deviations from `features.md` (1-6 accepted by the owner 2026-12-23; 7-10 found by validation, not yet accepted)
 
