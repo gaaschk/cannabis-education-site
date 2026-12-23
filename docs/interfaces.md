@@ -1,3 +1,5 @@
+> Superseded 2026-12-23 by `architecture.md` (modules and interfaces) and `spec.md` (checks). Kept for reference.
+
 # Interfaces and verification
 
 ## Shared disclaimer contract

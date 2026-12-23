@@ -1,0 +1,9 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+const pages = (await getCollection('education')).sort((a, b) => a.data.order - b.data.order);
+---
+<Base title="Education">
+  <h1>Education</h1>
+  <ul class="index-list">{pages.map((p) => <li><a href={`/education/${p.id}/`}>{p.data.title}</a></li>)}</ul>
+</Base>

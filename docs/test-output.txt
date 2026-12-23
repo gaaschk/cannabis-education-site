@@ -1,0 +1,239 @@
+# 2026-12-23 17:53, node v22.24.0
+
+$ pnpm install --frozen-lockfile
+Lockfile is up to date, resolution step is skipped
+Already up to date
+
+Done in 494ms
+exit 0
+
+$ pnpm run verify
+
+> cannabis-education-site@ verify /Users/kevingaasch/ProjectHome/crews-20261220-101917-466
+> node --test test/*.test.js && astro build && node scripts/verify.js
+
+TAP version 13
+# Subtest: filters AND across facets, OR within one
+ok 1 - filters AND across facets, OR within one
+  ---
+  duration_ms: 0.478083
+  type: 'test'
+  ...
+# Subtest: compare reads both URL forms, dedupes and caps at three
+ok 2 - compare reads both URL forms, dedupes and caps at three
+  ---
+  duration_ms: 0.44975
+  type: 'test'
+  ...
+# Subtest: missing range is marked
+ok 3 - missing range is marked
+  ---
+  duration_ms: 0.066042
+  type: 'test'
+  ...
+# Subtest: C1: unknown ids are dropped before the three-strain limit
+ok 4 - C1: unknown ids are dropped before the three-strain limit
+  ---
+  duration_ms: 0.150625
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 51.825291
+17:53:39 [content] Syncing content
+17:53:39 [content] Synced content
+17:53:39 [types] Generated 339ms
+17:53:39 [build] output: "static"
+17:53:39 [build] mode: "static"
+17:53:39 [build] directory: /Users/kevingaasch/ProjectHome/crews-20261220-101917-466/dist/
+17:53:39 [build] Collecting build info...
+17:53:39 [build] ✓ Completed in 350ms.
+17:53:39 [build] Building static entrypoints...
+17:53:39 [vite] ✓ built in 103ms
+17:53:39 [vite] ✓ built in 12ms
+17:53:39 [build] Rearranging server assets...
+
+ generating static routes 
+17:53:39   ├─ /404.html (+7ms) 
+17:53:39   ├─ /compare/index.html (+5ms) 
+17:53:39   ├─ /disclaimer/index.html (+2ms) 
+17:53:39   ├─ /education/basics/index.html (+2ms) 
+17:53:39   ├─ /education/legality-harm-reduction/index.html (+2ms) 
+17:53:39   ├─ /education/misconceptions/index.html (+1ms) 
+17:53:39   ├─ /education/terpenes/index.html (+1ms) 
+17:53:39   ├─ /education/index.html (+1ms) 
+17:53:39   ├─ /strains/acapulco-gold/index.html (+2ms) 
+17:53:39   ├─ /strains/afghan-kush/index.html (+1ms) 
+17:53:39   ├─ /strains/amnesia-haze/index.html (+1ms) 
+17:53:39   ├─ /strains/black-domina/index.html (+1ms) 
+17:53:39   ├─ /strains/blue-dream/index.html (+1ms) 
+17:53:39   ├─ /strains/blueberry/index.html (+1ms) 
+17:53:39   ├─ /strains/bubba-kush/index.html (+1ms) 
+17:53:39   ├─ /strains/chemdawg/index.html (+1ms) 
+17:53:39   ├─ /strains/cinderella-99/index.html (+1ms) 
+17:53:39   ├─ /strains/do-si-dos/index.html (+1ms) 
+17:53:39   ├─ /strains/durban-poison/index.html (+1ms) 
+17:53:39   ├─ /strains/gelato/index.html (+1ms) 
+17:53:39   ├─ /strains/girl-scout-cookies/index.html (+1ms) 
+17:53:39   ├─ /strains/gorilla-glue/index.html (+0ms) 
+17:53:39   ├─ /strains/granddaddy-purple/index.html (+0ms) 
+17:53:39   ├─ /strains/green-crack/index.html (+0ms) 
+17:53:39   ├─ /strains/harlequin/index.html (+0ms) 
+17:53:39   ├─ /strains/headband/index.html (+1ms) 
+17:53:39   ├─ /strains/hindu-kush/index.html (+0ms) 
+17:53:39   ├─ /strains/jack-herer/index.html (+0ms) 
+17:53:39   ├─ /strains/kosher-kush/index.html (+0ms) 
+17:53:39   ├─ /strains/la-confidential/index.html (+0ms) 
+17:53:39   ├─ /strains/master-kush/index.html (+0ms) 
+17:53:39   ├─ /strains/maui-wowie/index.html (+0ms) 
+17:53:39   ├─ /strains/mazar-i-sharif-landrace/index.html (+0ms) 
+17:53:39   ├─ /strains/mimosa/index.html (+1ms) 
+17:53:39   ├─ /strains/northern-lights/index.html (+0ms) 
+17:53:39   ├─ /strains/og-kush/index.html (+0ms) 
+17:53:39   ├─ /strains/panama-red/index.html (+0ms) 
+17:53:39   ├─ /strains/pineapple-express/index.html (+0ms) 
+17:53:39   ├─ /strains/purple-kush/index.html (+0ms) 
+17:53:39   ├─ /strains/purple-punch/index.html (+1ms) 
+17:53:39   ├─ /strains/romulan/index.html (+0ms) 
+17:53:39   ├─ /strains/runtz/index.html (+0ms) 
+17:53:39   ├─ /strains/skywalker-og/index.html (+0ms) 
+17:53:39   ├─ /strains/sour-diesel/index.html (+0ms) 
+17:53:39   ├─ /strains/strawberry-cough/index.html (+0ms) 
+17:53:39   ├─ /strains/super-lemon-haze/index.html (+0ms) 
+17:53:39   ├─ /strains/tahoe-og/index.html (+0ms) 
+17:53:39   ├─ /strains/tangie/index.html (+0ms) 
+17:53:39   ├─ /strains/thai-landrace/index.html (+0ms) 
+17:53:39   ├─ /strains/trainwreck/index.html (+0ms) 
+17:53:39   ├─ /strains/wedding-cake/index.html (+0ms) 
+17:53:39   ├─ /strains/white-widow/index.html (+0ms) 
+17:53:39   ├─ /strains/zkittlez/index.html (+0ms) 
+17:53:39   ├─ /strains/index.html (+2ms) 
+17:53:39   ├─ /index.html (+1ms) 
+17:53:39 ✓ Completed in 65ms.
+
+17:53:39 [build] ✓ Completed in 217ms.
+17:53:39 [build] 55 page(s) built in 568ms
+17:53:39 [build] Complete!
+verify: 55 pages ok
+exit 0
+
+$ pnpm run test:e2e
+
+> cannabis-education-site@ test:e2e /Users/kevingaasch/ProjectHome/crews-20261220-101917-466
+> astro build && node --test test/e2e/*.test.js
+
+17:53:40 [content] Syncing content
+17:53:40 [content] Synced content
+17:53:40 [types] Generated 299ms
+17:53:40 [build] output: "static"
+17:53:40 [build] mode: "static"
+17:53:40 [build] directory: /Users/kevingaasch/ProjectHome/crews-20261220-101917-466/dist/
+17:53:40 [build] Collecting build info...
+17:53:40 [build] ✓ Completed in 308ms.
+17:53:40 [build] Building static entrypoints...
+17:53:41 [vite] ✓ built in 89ms
+17:53:41 [vite] ✓ built in 13ms
+17:53:41 [build] Rearranging server assets...
+
+ generating static routes 
+17:53:41   ├─ /404.html (+7ms) 
+17:53:41   ├─ /compare/index.html (+4ms) 
+17:53:41   ├─ /disclaimer/index.html (+1ms) 
+17:53:41   ├─ /education/basics/index.html (+2ms) 
+17:53:41   ├─ /education/legality-harm-reduction/index.html (+2ms) 
+17:53:41   ├─ /education/misconceptions/index.html (+1ms) 
+17:53:41   ├─ /education/terpenes/index.html (+1ms) 
+17:53:41   ├─ /education/index.html (+1ms) 
+17:53:41   ├─ /strains/acapulco-gold/index.html (+2ms) 
+17:53:41   ├─ /strains/afghan-kush/index.html (+1ms) 
+17:53:41   ├─ /strains/amnesia-haze/index.html (+1ms) 
+17:53:41   ├─ /strains/black-domina/index.html (+1ms) 
+17:53:41   ├─ /strains/blue-dream/index.html (+1ms) 
+17:53:41   ├─ /strains/blueberry/index.html (+1ms) 
+17:53:41   ├─ /strains/bubba-kush/index.html (+1ms) 
+17:53:41   ├─ /strains/chemdawg/index.html (+1ms) 
+17:53:41   ├─ /strains/cinderella-99/index.html (+0ms) 
+17:53:41   ├─ /strains/do-si-dos/index.html (+1ms) 
+17:53:41   ├─ /strains/durban-poison/index.html (+1ms) 
+17:53:41   ├─ /strains/gelato/index.html (+1ms) 
+17:53:41   ├─ /strains/girl-scout-cookies/index.html (+1ms) 
+17:53:41   ├─ /strains/gorilla-glue/index.html (+1ms) 
+17:53:41   ├─ /strains/granddaddy-purple/index.html (+0ms) 
+17:53:41   ├─ /strains/green-crack/index.html (+1ms) 
+17:53:41   ├─ /strains/harlequin/index.html (+0ms) 
+17:53:41   ├─ /strains/headband/index.html (+1ms) 
+17:53:41   ├─ /strains/hindu-kush/index.html (+0ms) 
+17:53:41   ├─ /strains/jack-herer/index.html (+0ms) 
+17:53:41   ├─ /strains/kosher-kush/index.html (+0ms) 
+17:53:41   ├─ /strains/la-confidential/index.html (+1ms) 
+17:53:41   ├─ /strains/master-kush/index.html (+0ms) 
+17:53:41   ├─ /strains/maui-wowie/index.html (+0ms) 
+17:53:41   ├─ /strains/mazar-i-sharif-landrace/index.html (+0ms) 
+17:53:41   ├─ /strains/mimosa/index.html (+0ms) 
+17:53:41   ├─ /strains/northern-lights/index.html (+0ms) 
+17:53:41   ├─ /strains/og-kush/index.html (+0ms) 
+17:53:41   ├─ /strains/panama-red/index.html (+1ms) 
+17:53:41   ├─ /strains/pineapple-express/index.html (+1ms) 
+17:53:41   ├─ /strains/purple-kush/index.html (+1ms) 
+17:53:41   ├─ /strains/purple-punch/index.html (+0ms) 
+17:53:41   ├─ /strains/romulan/index.html (+2ms) 
+17:53:41   ├─ /strains/runtz/index.html (+0ms) 
+17:53:41   ├─ /strains/skywalker-og/index.html (+0ms) 
+17:53:41   ├─ /strains/sour-diesel/index.html (+0ms) 
+17:53:41   ├─ /strains/strawberry-cough/index.html (+1ms) 
+17:53:41   ├─ /strains/super-lemon-haze/index.html (+0ms) 
+17:53:41   ├─ /strains/tahoe-og/index.html (+0ms) 
+17:53:41   ├─ /strains/tangie/index.html (+0ms) 
+17:53:41   ├─ /strains/thai-landrace/index.html (+0ms) 
+17:53:41   ├─ /strains/trainwreck/index.html (+0ms) 
+17:53:41   ├─ /strains/wedding-cake/index.html (+0ms) 
+17:53:41   ├─ /strains/white-widow/index.html (+0ms) 
+17:53:41   ├─ /strains/zkittlez/index.html (+0ms) 
+17:53:41   ├─ /strains/index.html (+1ms) 
+17:53:41   ├─ /index.html (+1ms) 
+17:53:41 ✓ Completed in 61ms.
+
+17:53:41 [build] ✓ Completed in 200ms.
+17:53:41 [build] 55 page(s) built in 509ms
+17:53:41 [build] Complete!
+TAP version 13
+# Subtest: R2: library shows 1 column(s) at 639px
+ok 1 - R2: library shows 1 column(s) at 639px
+  ---
+  duration_ms: 1304.941667
+  type: 'test'
+  ...
+# Subtest: R2: library shows 2 column(s) at 640px
+ok 2 - R2: library shows 2 column(s) at 640px
+  ---
+  duration_ms: 511.125208
+  type: 'test'
+  ...
+# Subtest: R2: library shows 2 column(s) at 1023px
+ok 3 - R2: library shows 2 column(s) at 1023px
+  ---
+  duration_ms: 513.124958
+  type: 'test'
+  ...
+# Subtest: R2: library shows 3 column(s) at 1024px
+ok 4 - R2: library shows 3 column(s) at 1024px
+  ---
+  duration_ms: 508.114
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2935.28925
+exit 0

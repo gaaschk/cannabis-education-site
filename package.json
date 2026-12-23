@@ -1,0 +1,25 @@
+{
+  "name": "cannabis-education-site",
+  "private": true,
+  "packageManager": "pnpm@9.15.3",
+  "type": "module",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "test": "node --test test/*.test.js",
+    "test:e2e": "astro build && node --test test/e2e/*.test.js",
+    "verify": "node --test test/*.test.js && astro build && node scripts/verify.js"
+  },
+  "dependencies": {
+    "astro": "^7.5.3"
+  },
+  "pnpm": {
+    "overrides": {
+      "domutils": "^4.1.0"
+    }
+  }
+}

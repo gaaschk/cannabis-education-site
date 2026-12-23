@@ -1,3 +1,5 @@
+> Superseded 2026-12-23: describes the old `features/f2` loader. See `architecture.md`, Interfaces.
+
 # Content schema
 
 **Basis:** read from `features/f2/src/lib/library.js` (strains) and `features/f5/src/lib/education.ts` (education). No run. Fields not listed do not exist in these loaders.

@@ -1,0 +1,75 @@
+---
+// Decision: docs/adr/0004.
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { THC_BUCKETS, formatRange } from '../../lib/library.js';
+const strains = (await getCollection('strains')).map((e) => e.data).sort((a, b) => a.name.localeCompare(b.name));
+const values = (key) => [...new Set(strains.flatMap((s) => s[key]))].sort();
+const data = JSON.stringify(strains).replace(/</g, '\\u003c');
+const groups = [
+  { legend: 'Effects (commonly reported)', name: 'effects', options: values('effects') },
+  { legend: 'Flavours', name: 'flavors', options: values('flavors') },
+];
+---
+<Base title="Strain library">
+  <h1>Strain library</h1>
+  <p class="lede">Effects and flavours are commonly reported impressions, not measurements. Phenotypes vary.</p>
+  <p>THC and CBD figures are reported ranges, not guarantees, and are not dosing guidance.</p>
+  <form class="filter-panel" id="filters" role="search">
+    <div class="search-field">
+      <label class="search-field__label" for="q">Search strains</label>
+      <input class="search-input" id="q" name="q" type="search" />
+    </div>
+    <details class="facet-group">
+      <summary>Type and THC range</summary>
+      <label class="facet-option">Type
+        <select name="type"><option value="">Any</option><option value="indica">Indica</option><option value="sativa">Sativa</option><option value="hybrid">Hybrid</option></select>
+      </label>
+      <label class="facet-option">THC minimum
+        <select name="thc"><option value="">Any</option>{THC_BUCKETS.map((b) => <option value={b.id}>{b.label}</option>)}</select>
+      </label>
+    </details>
+    {groups.map((g) => (
+      <details class="facet-group">
+        <summary>{g.legend}</summary>
+        {g.options.map((v) => <label class="facet-option"><input class="facet-control" type="checkbox" name={g.name} value={v} />{v}</label>)}
+      </details>
+    ))}
+    <div class="filter-actions"><button class="btn btn--reset" type="reset">Reset filters</button></div>
+  </form>
+  <p class="results__count" id="count" aria-live="polite">Showing {strains.length} of {strains.length} strains</p>
+  <p class="empty-state" id="empty" hidden>No strains match your filters</p>
+  <div class="results__list">
+    {strains.map((s) => (
+      <article class="strain-card" data-slug={s.slug}>
+        <h2 class="strain-card__name"><a href={`/strains/${s.slug}/`}>{s.name}</a></h2>
+        <p class="strain-card__type">Type: {s.type}</p>
+        <p class="strain-card__ranges">THC {formatRange(s.thc_range)}, CBD {formatRange(s.cbd_range)}</p>
+        <p class="strain-card__summary">{s.summary}</p>
+        <p class="strain-card__hint">Effects: {s.effects.join(', ') || '[NEEDS SOURCE]'}. Flavours: {s.flavors.join(', ') || '[NEEDS SOURCE]'}.</p>
+      </article>
+    ))}
+  </div>
+  <script type="application/json" id="strain-data" set:html={data} />
+  <script>
+    import { matches } from '../../lib/library.js';
+    const form = document.querySelector('#filters');
+    const strains = JSON.parse(document.querySelector('#strain-data').textContent);
+    function apply() {
+      const f = new FormData(form);
+      const filters = { q: f.get('q'), type: f.get('type'), thc: f.get('thc'), effects: f.getAll('effects'), flavors: f.getAll('flavors') };
+      let shown = 0;
+      for (const s of strains) {
+        const hit = matches(s, filters);
+        document.querySelector(`article[data-slug="${s.slug}"]`).hidden = !hit;
+        if (hit) shown++;
+      }
+      document.querySelector('#count').textContent = `Showing ${shown} of ${strains.length} strains`;
+      document.querySelector('#empty').hidden = shown > 0;
+    }
+    form.addEventListener('input', apply);
+    form.addEventListener('submit', (e) => e.preventDefault());
+    form.addEventListener('reset', () => setTimeout(apply));
+    apply(); // the browser may restore form values on Back
+  </script>
+</Base>

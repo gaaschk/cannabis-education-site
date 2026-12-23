@@ -1,0 +1,55 @@
+---
+// Decision: docs/adr/0004.
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { formatRange, MAX_COMPARE } from '../lib/library.js';
+const strains = (await getCollection('strains')).map((e) => e.data).sort((a, b) => a.name.localeCompare(b.name));
+const list = (v) => v.join(', ') || '[NEEDS SOURCE]';
+---
+<Base title="Compare strains">
+  <h1>Compare strains</h1>
+  <p class="lede">Up to {MAX_COMPARE} side by side. Descriptive only; nothing here is ranked or recommended.</p>
+  <p>THC and CBD figures are reported ranges, not guarantees, and are not dosing guidance.</p>
+  <form class="compare-form" method="get">
+    {Array.from({ length: MAX_COMPARE }, (_, i) => (
+      <label>Strain {i + 1}
+        <select name="strains"><option value="">None</option>{strains.map((s) => <option value={s.slug}>{s.name}</option>)}</select>
+      </label>
+    ))}
+    <button class="btn" type="submit">Compare</button>
+  </form>
+  <noscript><p>Comparing needs JavaScript.</p></noscript>
+  <p class="notice notice--warning" id="clamped" role="status" hidden>Compare is limited to {MAX_COMPARE} strains. The first {MAX_COMPARE} were kept.</p>
+  <p class="empty-state" id="empty">Add strains to compare, or <a href="/strains/">browse strains</a>.</p>
+  <div class="compare-grid" id="grid">
+    {strains.map((s) => (
+      <article class="strain-card" data-slug={s.slug} hidden>
+        <h2 class="strain-card__name"><a href={`/strains/${s.slug}/`}>{s.name}</a></h2>
+        <dl>
+          <dt>Type</dt><dd>{s.type}</dd>
+          <dt>THC range</dt><dd>{formatRange(s.thc_range)}</dd>
+          <dt>CBD range</dt><dd>{formatRange(s.cbd_range)}</dd>
+          <dt>Effects (commonly reported)</dt><dd>{list(s.effects)}</dd>
+          <dt>Flavours</dt><dd>{list(s.flavors)}</dd>
+          <dt>Terpenes</dt><dd>{list(s.terpenes)}</dd>
+          <dt>Summary</dt><dd>{s.summary}</dd>
+          <dt>Source</dt><dd>{s.source}</dd>
+        </dl>
+      </article>
+    ))}
+  </div>
+  <script>
+    import { parseCompare } from '../lib/library.js';
+    const grid = document.querySelector('#grid');
+    const { slugs, clamped } = parseCompare(location.search, [...grid.children].map((c) => c.dataset.slug));
+    const cards = slugs.map((slug) => [...grid.children].find((c) => c.dataset.slug === slug));
+    const selects = document.querySelectorAll('.compare-form select');
+    cards.forEach((card, i) => {
+      card.hidden = false;
+      grid.append(card); // URL order
+      selects[i].value = card.dataset.slug;
+    });
+    document.querySelector('#empty').hidden = cards.length > 0;
+    document.querySelector('#clamped').hidden = !clamped;
+  </script>
+</Base>

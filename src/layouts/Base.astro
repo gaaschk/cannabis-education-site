@@ -1,0 +1,27 @@
+---
+// Decision: docs/adr/0002.
+// The layout owns the disclaimer: pages cannot opt out.
+import '../styles.css';
+import { DISCLAIMER } from '../lib/library.js';
+const { title } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} | Cannabis Education</title>
+  </head>
+  <body class="page">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <aside class="disclaimer" role="note" aria-label="Educational disclaimer">{DISCLAIMER}</aside>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="/">Home</a>
+      <a href="/strains/">Strains</a>
+      <a href="/compare/">Compare</a>
+      <a href="/education/">Education</a>
+      <a href="/disclaimer/">Disclaimer</a>
+    </nav>
+    <main id="main" class="page__main"><slot /></main>
+  </body>
+</html>

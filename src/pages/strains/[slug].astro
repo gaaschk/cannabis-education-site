@@ -1,0 +1,22 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { formatRange } from '../../lib/library.js';
+export async function getStaticPaths() {
+  return (await getCollection('strains')).map((e) => ({ params: { slug: e.id }, props: { s: e.data } }));
+}
+const { s } = Astro.props;
+const lists = [['Effects (commonly reported)', s.effects], ['Flavours', s.flavors], ['Terpenes (commonly associated)', s.terpenes], ['Also known as', s.aka]];
+---
+<Base title={s.name}>
+  <p class="breadcrumb"><a href="/strains/">Strain library</a></p>
+  <h1>{s.name}</h1>
+  <p>Type: {s.type}. A label, not a measurement.</p>
+  <p>{s.summary}</p>
+  <p>THC {formatRange(s.thc_range)}, CBD {formatRange(s.cbd_range)}. Reported ranges, not guarantees or dosing guidance.</p>
+  {lists.filter(([title, items]) => items.length || title !== 'Also known as').map(([title, items]) => (
+    <section class="detail-section"><h2>{title}</h2><ul class="tag-list">{items.length ? items.map((i) => <li class="tag">{i}</li>) : <li>[NEEDS SOURCE]</li>}</ul></section>
+  ))}
+  <p class="detail-source">Source: {s.source}</p>
+  <p><a class="btn" href={`/compare/?strains=${s.slug}`}>Compare</a></p>
+</Base>
