@@ -15,7 +15,7 @@ export function matches(s, { q = '', type = '', effects = [], flavors = [], thc 
   if (type && s.type !== type) return false;
   if (!overlaps(s.effects, effects) || !overlaps(s.flavors, flavors)) return false;
   const bucket = THC_BUCKETS.find((b) => b.id === thc);
-  if (bucket && !(s.thc_range && s.thc_range.min >= bucket.min && s.thc_range.min < bucket.max)) return false;
+  if (bucket && !(s.thc_range && s.thc_range.min < bucket.max && s.thc_range.max >= bucket.min)) return false;
   const text = [s.name, ...s.aka, ...s.effects, ...s.flavors, ...s.terpenes, s.summary].join(' ').toLowerCase();
   return text.includes(q.trim().toLowerCase());
 }

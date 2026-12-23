@@ -14,7 +14,7 @@ So there is no stored pattern to reuse; the reusable material is in the reposito
 
 | Source | State | Reuse |
 |---|---|---|
-| `src/`, `test/`, `scripts/verify.js` (uncommitted) | Current Astro 6 site; `pnpm run verify` passed | The base. Extend, do not restart |
+| `src/`, `test/`, `scripts/verify.js` | Current Astro site (Astro 7, committed); `pnpm run verify` passed | The base. Extend, do not restart |
 | `features/f2` | Static build worked | Already ported: data, CSS, filter rules. Not ported: filter state in the URL |
 | `features/f5/markdown` | Education copy | Already ported to `src/content/education` |
 | `features/f6/src/styles/tokens.css`, `layouts/BaseLayout.astro` | Layout imports a broken `Disclaimer.astro` | Tokens and nav active state are candidates |

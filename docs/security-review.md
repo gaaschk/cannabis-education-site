@@ -19,8 +19,8 @@ The override forces a major version that `css-select` does not declare. Remove i
 - One raw-HTML sink, the inline strain JSON in `/strains/`; `<` is escaped.
 - The compare query string is only matched against known slugs.
 - No raw HTML or external links in the articles; no external requests in `dist/`.
-- No secrets in tracked or new files. The `.agentic-qe` private key is ignored and not in git history. No git remote.
+- No secrets in tracked or new files. The `.agentic-qe` private key is ignored and not in git history. The only remote is a private GitHub repository.
 
 ## Not a security finding (resolved by ADR-6)
 
-`package.json` was changed at 17:33 from Astro `^6.4.8` to `^7.5.3`, not by this review. Astro 7 needs Node 22.23.4 or later and refuses to run on the default 22.17.0. Checks above ran on Node 22.24.0. ADR-1, `README.md` and `sop.md` still describe Astro 6 and Node 22.12.
+`package.json` was changed at 17:33 from Astro `^6.4.8` to `^7.5.3`, not by this review. Astro 7 needs Node 22.23.4 or later and refuses to run on the default 22.17.0. Checks above ran on Node 22.24.0. The documents have since been updated.

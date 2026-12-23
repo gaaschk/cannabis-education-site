@@ -7,7 +7,7 @@ sourceNote: Sensory character is commonly reported; effect pathways are unverifi
 
 ## What are terpenes?
 
-Terpenes are aromatic compounds found in cannabis and many other plants. ([NEEDS SOURCE]) In this guide, terpene and flavour notes describe aroma or sensory character only. A terpene or flavour note does not, by itself, establish an effect.
+Terpenes are aromatic compounds found in cannabis and many other plants. ([NEEDS SOURCE]) In this guide, terpene and flavour notes describe aroma or sensory character only. A terpene or flavour note does not, by itself, establish an effect. ([NEEDS SOURCE])
 
 ## Flavour and aroma character
 

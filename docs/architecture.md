@@ -13,6 +13,10 @@
 | `src/layouts/Base.astro` | Document shell, skip link, disclaimer, navigation | lib, `styles.css` |
 | `src/pages/**` | One route each; renders collections through `Base` | layout, lib |
 | `test/library.test.js` | Unit tests for lib | lib |
+| `src/lib/schema.js` | Strain record rules; unknown keys fail | `astro/zod` |
+| `test/schema.test.js`, `test/verify.test.js` | Unit tests for the rules and the gate | schema, verify |
+| `test/e2e/layout.test.js` | axe, 44px targets, filters and column counts in headless Chrome | `dist/` |
+| `.github/workflows/ci.yml` | Runs `verify` and `test:e2e` on push and pull request | all |
 | `scripts/verify.js` | Gate over `dist/`: disclaimer, links, banned phrases, 404 | lib (`DISCLAIMER`) |
 
 ## Data flow
@@ -40,12 +44,14 @@ Nothing is fetched at run time. Data is changed by editing a file and rebuilding
 | `source` | string or null | `[NEEDS SOURCE]` |
 | `aka`, `effects`, `flavors`, `terpenes` | string[] | `[]` |
 
-**Education entry** (id = file name): frontmatter `title` (string), `order` (number), optional `sourceNote`.
+**Education entry** (id = file name): frontmatter `title` (string), `order` (number), optional `sourceNote` (editorial, never rendered).
+
+The strain rules are in `src/lib/schema.js` and tested by `test/schema.test.js`.
 
 **`lib/library.js`**
 
 - `DISCLAIMER: string`, `MAX_COMPARE = 3`, `THC_BUCKETS: {id,label,min,max}[]`
-- `matches(strain, {q, type, effects[], flavors[], thc}) -> boolean`: AND across facets, OR within one; a bucket tests `thc_range.min` in `[min, max)`
+- `matches(strain, {q, type, effects[], flavors[], thc}) -> boolean`: AND across facets, OR within one; a THC bucket `[min, max)` matches when any part of `thc_range` falls in it
 - `parseCompare(search, known?) -> {slugs, clamped}`: comma or repeated `strains`, deduplicated, unknown slugs dropped when `known` is given, first three
 - `formatRange(range) -> string`
 
@@ -64,5 +70,5 @@ See [`adr/`](adr/README.md). Running and changing the site: [`sop.md`](sop.md).
 - Every library visit downloads all strain records inline; fine at 45.
 - Ranges can read as dosing guidance; mitigated by the range caveat.
 - Figures cite breeder listings; this blocks publishing.
-- Indica and sativa are labels that do not predict effects; the pages say so on strain detail only.
+- Indica and sativa are labels that do not predict effects; the pages say so on strain detail and in articles, not in the library or compare views.
 - Renaming a slug breaks inbound links; there is no redirect list.

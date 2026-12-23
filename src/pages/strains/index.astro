@@ -25,7 +25,7 @@ const groups = [
       <label class="facet-option">Type
         <select name="type"><option value="">Any</option><option value="indica">Indica</option><option value="sativa">Sativa</option><option value="hybrid">Hybrid</option></select>
       </label>
-      <label class="facet-option">THC minimum
+      <label class="facet-option">THC range
         <select name="thc"><option value="">Any</option>{THC_BUCKETS.map((b) => <option value={b.id}>{b.label}</option>)}</select>
       </label>
     </details>
@@ -47,6 +47,7 @@ const groups = [
         <p class="strain-card__ranges">THC {formatRange(s.thc_range)}, CBD {formatRange(s.cbd_range)}</p>
         <p class="strain-card__summary">{s.summary}</p>
         <p class="strain-card__hint">Effects: {s.effects.join(', ') || '[NEEDS SOURCE]'}. Flavours: {s.flavors.join(', ') || '[NEEDS SOURCE]'}.</p>
+        {s.source === '[NEEDS SOURCE]' && <p class="strain-card__hint">Source: [NEEDS SOURCE]</p>}
       </article>
     ))}
   </div>

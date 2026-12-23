@@ -1,3 +1,5 @@
+> Superseded 2026-12-23: describes files the site no longer builds from. See `sop.md`.
+
 # Authoring guide
 
 **Basis:** written by reading repository files. No command was run or tested. *Observed* = read in a supplied file; *Assumed* and *Recommended* are labelled.

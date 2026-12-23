@@ -19,7 +19,7 @@ Effect tags in this guide are commonly reported user observations, not verified 
 
 ## How to read every page on this site
 
-- THC/CBD ranges describe content, not effects.
-- Flavour and aroma notes describe sensory character, not chemistry or destiny.
-- A strain name, tag, or lab value does not establish chemistry, safety, or legality.
+- THC/CBD ranges describe content, not effects. ([NEEDS SOURCE])
+- Flavour and aroma notes describe sensory character, not chemistry or destiny. ([NEEDS SOURCE])
+- A strain name, tag, or lab value does not establish chemistry, safety, or legality. ([NEEDS SOURCE])
 - Any claim not sourced from the approved dataset or supplied as cited is marked [NEEDS SOURCE] until a citation is supplied. Do not treat a marked claim as verified.

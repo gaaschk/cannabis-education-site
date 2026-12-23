@@ -117,7 +117,7 @@
     "type": "sativa",
     "thc_range": { "min": 4, "max": 8 },
     "cbd_range": { "min": 8, "max": 12 },
-    "summary": "Some users report a mild, steady, clear-headed impression, with earthy and citrus notes. Ranges are approximate and vary by grower and batch; this entry makes no claim about effects.",
+    "summary": "Some users report a mild, steady, clear-headed impression, with earthy and citrus notes. Ranges are approximate and vary by grower and batch.",
     "source": "Breeder and seed-bank listings, compiled 2026-10",
     "effects": ["calm", "focused", "upbeat"],
     "flavors": ["earthy", "citrus", "tropical"],
@@ -178,7 +178,7 @@
     "type": "sativa",
     "thc_range": null,
     "cbd_range": null,
-    "summary": "A landrace-type entry commonly described as herbal and woody with a light citrus edge. No citable cannabinoid ranges, aroma notes or sourcing were available when this entry was compiled, so those fields are left blank for review.",
+    "summary": "A landrace-type entry commonly described as herbal and woody with a light citrus edge. No citable cannabinoid ranges or sourcing were available when this entry was compiled, so those fields are left blank for review.",
     "source": null,
     "effects": ["creative", "focused"]
   }

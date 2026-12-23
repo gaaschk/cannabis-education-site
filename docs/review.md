@@ -11,5 +11,5 @@
 | 5 | Browser tests are not part of `verify` | fixed: `sop.md` requires both |
 | 6 | `package.json` has Astro 7, which needs Node 22.23.4+; default Node, `engines`, ADR-1, `README.md`, `sop.md` still assume Astro 6 | resolved: owner chose Astro 7 (ADR-6) |
 | 7 | THC/CBD figures have no approved source (spec D3) | accepted by owner: figures kept; blocks publishing |
-| 8 | Some article claims have neither citation nor `[NEEDS SOURCE]` (spec E2) | fixed: `[NEEDS SOURCE]` added; "measured content" wording corrected |
+| 8 | Some article claims have neither citation nor `[NEEDS SOURCE]` (spec E2) | fixed: markers added, more after validation found gaps; "measured content" wording corrected |
 | 9 | Six deviations from `features.md` (listed in `spec.md`) | accepted by owner |

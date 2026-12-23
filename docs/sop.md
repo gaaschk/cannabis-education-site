@@ -8,7 +8,7 @@ Needs Node 22.23.4 or later and pnpm; `nvm use` picks the version in `.nvmrc`.
 pnpm install
 pnpm run dev       # local preview
 pnpm run verify    # tests, build, checks; must pass before any change is accepted
-pnpm run test:e2e  # browser layout checks, needs Chrome; also required
+pnpm run test:e2e  # browser checks, needs Chrome; also required
 pnpm run preview   # serve the built dist/
 ```
 

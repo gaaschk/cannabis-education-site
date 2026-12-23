@@ -20,7 +20,7 @@ const list = (v) => v.join(', ') || '[NEEDS SOURCE]';
   </form>
   <noscript><p>Comparing needs JavaScript.</p></noscript>
   <p class="notice notice--warning" id="clamped" role="status" hidden>Compare is limited to {MAX_COMPARE} strains. The first {MAX_COMPARE} were kept.</p>
-  <p class="empty-state" id="empty">Add strains to compare, or <a href="/strains/">browse strains</a>.</p>
+  <p class="empty-state" id="empty">Add strains to compare, or <a class="btn" href="/strains/">browse strains</a>.</p>
   <div class="compare-grid" id="grid">
     {strains.map((s) => (
       <article class="strain-card" data-slug={s.slug} hidden>

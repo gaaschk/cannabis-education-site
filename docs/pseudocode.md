@@ -1,6 +1,6 @@
 # Pseudocode: core logic and checks
 
-2026-12-23. Covers every requirement in `spec.md`. "build" is `src/content.config.ts` and `src/pages`; checks marked NEW do not exist yet.
+2026-12-23. Covers every requirement in `spec.md`. "build" is `src/content.config.ts` and `src/pages`; the list of checks at the end shows what is still manual.
 
 ## Load data (D1, D3, D4)
 
@@ -26,6 +26,7 @@ detail(s):  name, type ("a label, not a measurement"), summary,
             formatRange(thc), formatRange(cbd), range caveat,
             listOrMarker(effects, flavors, terpenes); aka only if present; source; compare link
 library, compare: range caveat once above the figures
+library card: name, type, ranges, summary, listOrMarker(effects, flavors)
 ```
 
 ## Filter (L1, L2, L3)
@@ -36,7 +37,7 @@ matches(s, q, type, effects, flavors, thc):
     if effects set and none of them in s.effects: false      # OR within a facet
     if flavors set and none of them in s.flavors: false
     b = bucket(thc)                                          # under-15, 15-19, 20-plus
-    if b and not (s.thc_range and b.min <= s.thc_range.min < b.max): false
+    if b and not (s.thc_range and s.thc_range.min < b.max and s.thc_range.max >= b.min): false
     text = lower(name, aka, effects, flavors, terpenes, summary)
     return text contains lower(trim(q))
 
@@ -85,20 +86,21 @@ for page in dist/**/*.html:
 exit 1 if errors
 ```
 
-## Checks still to write (NEW)
+## Checks and where they live
 
 ```
-D1: for each bad fixture record: the schema rejects it
+D1: test/schema.test.js rejects bad records
 D2, S1: for each strain page: all fields present; a null or empty field shows the marker
 D4: count(dist/strains/*/index.html) >= 40
 L3, C1-C3: in a browser: no match, reset, four ids, unknown id, none, form, detail link
 E1: index order equals sorted `order`
 P2: library, compare and each detail page contain the caveat
-A2: run axe on one page of each kind; 0 critical or serious
-A1, A3, P3 (manual): tab through; measure targets; measure banner contrast
-R1, R2: at 375, 768, 1440 no overflow; count columns at 639, 640, 1023, 1024
-B1: CI: clean checkout -> pnpm install --frozen-lockfile -> pnpm run verify
+A2, A3: test/e2e: axe, and targets >= 44px at 375 and 1440
+A1, P3, reduced motion (manual): tab through; measure banner contrast
+R1: at 375, 768, 1440 no overflow
 ```
+
+Already automated: R2 (`test/e2e/layout.test.js`) and B1 (`.github/workflows/ci.yml`).
 
 ## Found while writing this (fixed in task t7; the Compare section above predates it: unknown ids are now dropped before the limit)
 

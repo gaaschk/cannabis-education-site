@@ -1,3 +1,5 @@
+> Superseded 2026-12-23: a design that was not built. See `architecture.md`, Interfaces.
+
 # Content schemas
 
 Two collections, both Markdown with YAML frontmatter, both validated by a Zod schema before the build produces anything.

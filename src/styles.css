@@ -78,6 +78,9 @@ a:hover { text-decoration-thickness: 2px; }
 
 .lede { color: var(--ink-muted); max-width: 62ch; margin: 0 0 1.25rem; }
 .breadcrumb { font-size: .9rem; margin: 0 0 1rem; }
+.breadcrumb a, .strain-card__name a, .index-list a { display: inline-flex; align-items: center; min-height: var(--tap); }
+summary { min-height: var(--tap); padding-block: .65rem; line-height: 1.5; }
+select { min-height: var(--tap); font: inherit; max-width: 100%; }
 
 /* ---------- Buttons ---------- */
 
