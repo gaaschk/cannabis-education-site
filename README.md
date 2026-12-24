@@ -20,6 +20,19 @@ CI (`.github/workflows/ci.yml`) runs `verify` and `test:e2e` on every push and p
 Design: `docs/architecture.md`. Requirements: `docs/spec.md`. Decisions: `docs/adr/`. Running and changing: `docs/sop.md`.
 `features.md`, `design/`, `release/` and the content review notes were written before this site and may not describe it.
 
+## Deploy (Mac mini)
+
+Each push to `main` that passes CI publishes `ghcr.io/gaaschk/cannabis-education-site` (amd64 and arm64), tagged `latest` and with the commit SHA.
+
+On the mini, with a copy of `compose.yaml`:
+
+```sh
+docker login ghcr.io               # once; a classic token with read:packages
+docker compose pull && docker compose up -d
+```
+
+The site listens on `http://127.0.0.1:8095` (change with `PORT`); point the Cloudflare tunnel's hostname there. Roll back with `TAG=<commit sha> docker compose up -d`.
+
 ## Open before publishing
 
 - THC/CBD figures cite breeder and seed-bank listings, not lab data.

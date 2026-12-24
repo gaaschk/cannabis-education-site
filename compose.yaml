@@ -1,0 +1,7 @@
+services:
+  web:
+    image: ghcr.io/gaaschk/cannabis-education-site:${TAG:-latest}
+    ports:
+      # Loopback only: the Cloudflare tunnel on the same machine is the way in.
+      - "127.0.0.1:${PORT:-8095}:8080"
+    restart: unless-stopped
